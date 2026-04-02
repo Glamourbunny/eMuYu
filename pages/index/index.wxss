@@ -1,0 +1,130 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.merit-display {
+  text-align: center;
+  margin-top: 60rpx;
+  margin-bottom: 60rpx;
+}
+
+.merit-label {
+  font-size: 28rpx;
+  color: #b8b8b8;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.merit-value {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 20rpx rgba(255, 215, 0, 0.5);
+}
+
+.fish-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.fish-image {
+  width: 400rpx;
+  height: 400rpx;
+  transition: transform 0.1s ease;
+}
+
+.fish-image.shake {
+  animation: shake 0.15s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-3deg) scale(1.02); }
+  75% { transform: rotate(3deg) scale(1.02); }
+}
+
+.float-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.float-text {
+  position: absolute;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 10rpx rgba(255, 215, 0, 0.8);
+  animation: floatUp 1s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-150rpx) scale(1.5);
+  }
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+}
+
+.control-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15rpx 30rpx;
+}
+
+.control-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.control-text {
+  font-size: 24rpx;
+  color: #b8b8b8;
+}
+
+.reset-container {
+  margin-top: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.reset-btn {
+  font-size: 28rpx;
+  color: #888;
+  background: transparent;
+  border: 1rpx solid #555;
+  padding: 10rpx 40rpx;
+  border-radius: 30rpx;
+}
+
+.reset-btn::after {
+  border: none;
+}

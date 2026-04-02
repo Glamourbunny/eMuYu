@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="merit-display">
+    <text class="merit-label">功德值</text>
+    <text class="merit-value">{{merit}}</text>
+  </view>
+
+  <view class="fish-container">
+    <view class="fish-wrapper {{isShaking ? 'shake' : ''}}" bindtap="tapFish">
+      <image
+        class="fish-image"
+        src="{{fishImage}}"
+        mode="aspectFit"
+        binderror="onImageError"
+      ></image>
+    </view>
+    <view class="float-container">
+      <view
+        wx:for="{{floatTexts}}"
+        wx:key="id"
+        class="float-text"
+        style="left: {{item.x}}px; top: {{item.y}}px; animation: floatUp 1s ease-out forwards;"
+      >
+        +{{item.value}}
+      </view>
+    </view>
+  </view>
+
+  <view class="controls">
+    <view class="control-item" bindtap="toggleSound">
+      <text class="control-icon">{{soundEnabled ? '🔔' : '🔕'}}</text>
+      <text class="control-text">音效 {{soundEnabled ? '开' : '关'}}</text>
+    </view>
+    <view class="control-item" bindtap="toggleVibrate">
+      <text class="control-icon">{{vibrateEnabled ? '📳' : '📴'}}</text>
+      <text class="control-text">振动 {{vibrateEnabled ? '开' : '关'}}</text>
+    </view>
+    <view class="control-item" bindtap="changeIncrement">
+      <text class="control-icon">➕</text>
+      <text class="control-text">+{{incrementType}}</text>
+    </view>
+  </view>
+
+  <view class="reset-container">
+    <button class="reset-btn" bindtap="confirmReset">清零</button>
+  </view>
+</view>
